@@ -46,38 +46,46 @@ export function HeroCircleCarousel({ banners }: { banners: Banner[] }) {
       aria-label="Promociones"
     >
       <div className="relative aspect-[933/754]">
-        <div
+        <Image
           aria-hidden
-          className="absolute top-1/2 left-1/2 size-[88%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-100"
+          src="/images/Ellipse 36 (1).png"
+          alt=""
+          width={933}
+          height={754}
+          className="pointer-events-none absolute top-1/2 left-1/2 w-[94%] -translate-x-1/2 -translate-y-1/2"
+          priority
         />
-        {slides.map((slide, i) => (
-          <div
-            key={slide.id}
-            aria-hidden={i !== index % slides.length}
-            className={`absolute inset-0 transition-opacity duration-700 ${
-              i === index % slides.length ? "opacity-100" : "opacity-0"
-            }`}
-          >
-            {slide.src.startsWith("/") ? (
-              <Image
-                src={slide.src}
-                alt={slide.alt}
-                width={707}
-                height={841}
-                className="absolute bottom-0 left-1/2 h-[112%] w-auto -translate-x-1/2 object-contain object-bottom"
-                priority={i === 0}
-              />
-            ) : (
-              // eslint-disable-next-line @next/next/no-img-element -- imágenes del CMS con host variable
-              <img
-                src={slide.src}
-                alt={slide.alt}
-                className="absolute bottom-0 left-1/2 h-[112%] w-auto max-w-none -translate-x-1/2 object-contain object-bottom"
-                loading="lazy"
-              />
-            )}
-          </div>
-        ))}
+        {slides.map((slide, i) => {
+          const active = i === index % slides.length
+          return (
+            <div
+              key={slide.id}
+              aria-hidden={!active}
+              className={`absolute inset-x-[2%] top-0 bottom-0 transition-[opacity,transform] duration-1000 ease-in-out ${
+                active ? "opacity-100 scale-100" : "opacity-0 scale-[0.97]"
+              }`}
+            >
+              {slide.src.startsWith("/") ? (
+                <Image
+                  src={slide.src}
+                  alt={slide.alt}
+                  width={707}
+                  height={841}
+                  className="h-full w-full object-contain object-bottom"
+                  priority={i === 0}
+                />
+              ) : (
+                // eslint-disable-next-line @next/next/no-img-element -- imágenes del CMS con host variable
+                <img
+                  src={slide.src}
+                  alt={slide.alt}
+                  className="h-full w-full object-contain object-center"
+                  loading="lazy"
+                />
+              )}
+            </div>
+          )
+        })}
       </div>
 
       {/* Promos del CMS: chip rotativo + puntos */}

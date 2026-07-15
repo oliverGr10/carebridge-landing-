@@ -63,6 +63,14 @@ export function SiteHeader({ settings }: { settings: SiteSettings }) {
 
   return (
     <header className="sticky top-0 z-40 bg-white">
+      <div
+        aria-hidden
+        className="h-[3px] w-full"
+        style={{
+          background:
+            "linear-gradient(90deg, var(--aurora-copper), var(--brand-blue-600), var(--aurora-copper))",
+        }}
+      />
       {/* Nivel 1: logo + contacto + CTA */}
       <div className="flex h-16 items-center gap-4 px-4 sm:px-6 lg:px-10">
         <Link
@@ -70,7 +78,7 @@ export function SiteHeader({ settings }: { settings: SiteSettings }) {
           className="flex shrink-0 items-center transition-transform hover:scale-[1.03]"
           aria-label="NurseConnect — Inicio"
         >
-          <BrandMark iconClassName="size-7" textClassName="text-lg" />
+          <BrandMark textClassName="h-8" />
         </Link>
 
         <div className="ml-auto hidden items-center gap-7 lg:flex">

@@ -11,7 +11,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
     <footer className="bg-brand-950 text-white">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-3">
         <div className="space-y-3">
-          <BrandMark invert iconClassName="size-7" textClassName="text-lg" />
+          <BrandMark invert textClassName="h-8" />
           <p className="text-sm leading-relaxed text-white/70">
             Enfermeras y técnicos certificados a domicilio en Lima
             Metropolitana y Callao.

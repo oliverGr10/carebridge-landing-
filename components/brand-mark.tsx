@@ -1,3 +1,5 @@
+import Image from "next/image"
+
 export function BrandIcon({ className }: { className?: string }) {
   return (
     <svg
@@ -17,11 +19,14 @@ export function BrandIcon({ className }: { className?: string }) {
   )
 }
 
-/** Wordmark completo: ícono + "Nurse" (azul) + "Connect" (amber). */
+/**
+ * Logotipo ICN. Sobre fondos claros se envuelve en una insignia con
+ * degradado azul (el archivo fuente es blanco puro); sobre fondos oscuros
+ * (invert) se usa directamente, sin insignia.
+ */
 export function BrandMark({
   className,
-  iconClassName = "size-7",
-  textClassName = "text-lg",
+  textClassName = "h-8",
   invert = false,
 }: {
   className?: string
@@ -29,17 +34,33 @@ export function BrandMark({
   textClassName?: string
   invert?: boolean
 }) {
-  return (
-    <span className={`inline-flex items-center gap-2 ${className ?? ""}`}>
-      <BrandIcon
-        className={`shrink-0 ${invert ? "text-brand-300" : "text-brand-500"} ${iconClassName}`}
-      />
-      <span className={`font-extrabold tracking-tight ${textClassName}`}>
-        <span className={invert ? "text-white" : "text-nurse"}>Nurse</span>
-        <span className={invert ? "text-brand-300" : "text-brand-600"}>
-          Connect
-        </span>
+  if (invert) {
+    return (
+      <span className={`inline-flex items-center ${className ?? ""}`}>
+        <Image
+          src="/icn-logo.png"
+          alt="ICN"
+          width={218}
+          height={72}
+          priority
+          className={`w-auto ${textClassName}`}
+        />
       </span>
+    )
+  }
+
+  return (
+    <span
+      className={`inline-flex items-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 px-3 py-1.5 shadow-[var(--shadow-soft)] ${className ?? ""}`}
+    >
+      <Image
+        src="/icn-logo.png"
+        alt="ICN"
+        width={218}
+        height={72}
+        priority
+        className={`w-auto ${textClassName}`}
+      />
     </span>
   )
 }
