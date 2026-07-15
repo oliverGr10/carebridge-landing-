@@ -1,0 +1,262 @@
+@import "tailwindcss";
+
+/* NurseConnect — sistema de marca (paleta Amber, solo tema claro) */
+:root {
+  --brand-amber-50: #fef7ee;
+  --brand-amber-100: #fdecd7;
+  --brand-amber-200: #fad6ae;
+  --brand-amber-300: #f6b97b;
+  --brand-amber-400: #f19146;
+  --brand-amber-500: #ee792b;
+  --brand-amber-600: #df5a17;
+  --brand-amber-700: #b94315;
+  --brand-amber-800: #933619;
+  --brand-amber-900: #772f17;
+  --brand-amber-950: #40150a;
+
+  --nurse-blue: #2657c9;
+  --nurse-blue-dark: #1c3f96;
+
+  --background: #fffdfb;
+  --surface: #ffffff;
+  --foreground: #241b16;
+  --muted: #7a6c62;
+  --ring: var(--brand-amber-500);
+
+  /* Sombras de marca: tono amber en vez de gris puro */
+  --shadow-color: 25 21% 20%;
+  --shadow-soft: 0 1px 2px hsl(var(--shadow-color) / 0.04),
+    0 8px 24px -8px hsl(var(--shadow-color) / 0.12);
+  --shadow-soft-lg: 0 2px 4px hsl(var(--shadow-color) / 0.05),
+    0 20px 48px -16px hsl(var(--shadow-color) / 0.18);
+
+  /* Neumorphism: luz superior-izquierda + sombra amber inferior-derecha */
+  --neu-light: 255 255 255;
+  --neu-dark: 119 47 23;
+  --shadow-neu-raised: 7px 7px 16px rgb(var(--neu-dark) / 0.16),
+    -6px -6px 14px rgb(var(--neu-light) / 0.85);
+  --shadow-neu-raised-hover: 9px 9px 20px rgb(var(--neu-dark) / 0.2),
+    -7px -7px 16px rgb(var(--neu-light) / 0.9);
+  --shadow-neu-pressed: inset 4px 4px 10px rgb(var(--neu-dark) / 0.22),
+    inset -3px -3px 8px rgb(var(--neu-light) / 0.7);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-muted: var(--muted);
+  --color-ring: var(--ring);
+
+  --color-nurse: var(--nurse-blue);
+  --color-nurse-dark: var(--nurse-blue-dark);
+
+  --color-brand-50: var(--brand-amber-50);
+  --color-brand-100: var(--brand-amber-100);
+  --color-brand-200: var(--brand-amber-200);
+  --color-brand-300: var(--brand-amber-300);
+  --color-brand-400: var(--brand-amber-400);
+  --color-brand-500: var(--brand-amber-500);
+  --color-brand-600: var(--brand-amber-600);
+  --color-brand-700: var(--brand-amber-700);
+  --color-brand-800: var(--brand-amber-800);
+  --color-brand-900: var(--brand-amber-900);
+  --color-brand-950: var(--brand-amber-950);
+
+  --font-sans: var(--font-jakarta);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+/* ── HTML del CMS (descripciones de servicios, historias, legal) ───── */
+.prose-site h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-block: 0.75em 0.35em;
+}
+.prose-site h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-block: 0.75em 0.35em;
+}
+.prose-site p {
+  margin-block: 0.5em;
+  line-height: 1.7;
+}
+.prose-site ul {
+  list-style: disc;
+  padding-inline-start: 1.5rem;
+  margin-block: 0.5em;
+}
+.prose-site ol {
+  list-style: decimal;
+  padding-inline-start: 1.5rem;
+  margin-block: 0.5em;
+}
+.prose-site a {
+  color: var(--brand-amber-600);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.prose-site strong {
+  font-weight: 700;
+}
+
+.prose-services ul {
+  list-style: none;
+  padding-inline-start: 0;
+  display: grid;
+  gap: 0.5em;
+}
+.prose-services li {
+  position: relative;
+  padding-inline-start: 1.25em;
+}
+.prose-services li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.65em;
+  width: 0.4em;
+  height: 0.4em;
+  border-radius: 9999px;
+  background: var(--brand-amber-500);
+}
+
+/* ── Neumorphism: solo botones, iconos circulares, CTAs, redes ─────── */
+.neu-surface {
+  background: var(--background);
+}
+
+.neu-raised {
+  background: var(--background);
+  box-shadow: var(--shadow-neu-raised);
+  transition:
+    box-shadow 0.2s ease-out,
+    transform 0.2s ease-out;
+}
+.neu-raised:hover {
+  box-shadow: var(--shadow-neu-raised-hover);
+  transform: translateY(-1px);
+}
+.neu-raised:active {
+  box-shadow: var(--shadow-neu-pressed);
+  transform: translateY(0);
+}
+
+.neu-solid {
+  background: linear-gradient(145deg, var(--brand-amber-400), var(--brand-amber-600));
+  box-shadow:
+    6px 6px 16px rgb(var(--neu-dark) / 0.28),
+    -4px -4px 12px rgb(var(--neu-light) / 0.25);
+  transition:
+    box-shadow 0.2s ease-out,
+    transform 0.2s ease-out;
+}
+.neu-solid:hover {
+  box-shadow:
+    8px 8px 20px rgb(var(--neu-dark) / 0.32),
+    -5px -5px 14px rgb(var(--neu-light) / 0.3);
+  transform: translateY(-1px);
+}
+.neu-solid:active {
+  box-shadow: inset 3px 3px 8px rgb(0 0 0 / 0.25);
+  transform: translateY(0);
+}
+
+/* ── Glassmorphism: dropdowns, tarjetas destacadas, forms, modales ── */
+.glass {
+  background: rgb(255 255 255 / 0.68);
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  border: 1px solid rgb(250 214 174 / 0.45);
+}
+
+.glass-strong {
+  background: rgb(255 255 255 / 0.82);
+  backdrop-filter: blur(24px) saturate(1.5);
+  -webkit-backdrop-filter: blur(24px) saturate(1.5);
+  border: 1px solid rgb(250 214 174 / 0.55);
+}
+
+/* ── Fondo de sección: textura amber muy sutil ──────────────────────── */
+.section-bg-tint {
+  background:
+    radial-gradient(ellipse 55% 45% at 12% 15%, rgb(246 185 123 / 0.16), transparent),
+    radial-gradient(ellipse 45% 55% at 92% 85%, rgb(238 121 43 / 0.1), transparent),
+    var(--background);
+}
+
+/* ── Reveal al hacer scroll ──────────────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  translate: 0 18px;
+  transition:
+    opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    translate 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* Vaivén suave para elementos flotantes del hero */
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+.float-slow {
+  animation: float-y 6s ease-in-out infinite;
+}
+.float-slower {
+  animation: float-y 7.5s ease-in-out 1.2s infinite;
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.6);
+    opacity: 0.6;
+  }
+}
+.pulse-dot {
+  animation: pulse-dot 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+  .float-slow,
+  .float-slower,
+  .pulse-dot {
+    animation: none;
+  }
+  .neu-raised,
+  .neu-solid {
+    transition: none;
+  }
+}
